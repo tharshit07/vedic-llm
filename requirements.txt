@@ -1,0 +1,43 @@
+# ── Core RAG Stack ──────────────────────────────────────────────
+chromadb>=0.5.0
+sentence-transformers>=3.0.0
+langchain>=0.2.0
+langchain-community>=0.2.0
+
+# ── Chart Calculation ────────────────────────────────────────────
+kerykeion>=4.0.0
+pyswisseph>=2.10.0          # Swiss Ephemeris (used by kerykeion)
+
+# ── LLM Backends ─────────────────────────────────────────────────
+groq>=0.9.0                 # Groq API (free tier)
+google-generativeai>=0.7.0  # Gemini API (free tier)
+ollama>=0.2.0               # Ollama local client
+openai>=1.0.0               # OpenRouter compatibility
+
+# ── Document Parsing ─────────────────────────────────────────────
+pymupdf>=1.24.0             # PDF extraction (fitz)
+pdfplumber>=0.11.0          # Table-aware PDF parsing
+python-docx>=1.1.0          # DOCX support
+beautifulsoup4>=4.12.0      # HTML/article scraping
+requests>=2.32.0
+
+# ── Evaluation (RAGAS) ───────────────────────────────────────────
+ragas>=0.1.0
+datasets>=2.20.0            # HuggingFace datasets (RAGAS dependency)
+
+# ── Fine-tuning (optional, use in Colab) ─────────────────────────
+# transformers>=4.42.0
+# peft>=0.11.0              # QLoRA
+# trl>=0.9.0                # SFTTrainer
+# bitsandbytes>=0.43.0      # 4-bit quantization
+# accelerate>=0.31.0
+
+# ── Utilities ────────────────────────────────────────────────────
+python-dotenv>=1.0.0
+pydantic>=2.7.0
+pyyaml>=6.0.0
+tqdm>=4.66.0
+loguru>=0.7.0
+numpy>=1.26.0
+pandas>=2.2.0
+rich>=13.7.0                # Pretty terminal output

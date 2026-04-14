@@ -1,0 +1,23 @@
+# Python
+# Python
+__pycache__/
+*.pyc
+.venv/
+env/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Data
+data/chroma_db/
+data/scriptures/*.pdf
+*.sqlite3
+
+# Secrets
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
