@@ -1,0 +1,85 @@
+{
+  "scores": {
+    "faithfulness": 0.5238095238095238,
+    "answer_relevancy": 0.7451226414230208,
+    "context_precision": NaN,
+    "context_recall": 0.8666666666666666
+  },
+  "per_sample": [
+    {
+      "user_input": "What does an exalted Jupiter in the 9th house indicate?",
+      "retrieved_contexts": [
+        "Jupiter exalted in Sagittarius or Cancer shows strength in wisdom and dharma.",
+        "9th house governs higher education, philosophy, father, long journeys and spirituality.",
+        "Exalted planets in kendra houses (1, 4, 7, 10) or trikona houses (1, 5, 9) give excellent results."
+      ],
+      "response": "Exalted Jupiter in the 9th house indicates strong interest in higher learning, spirituality, and long-distance travels. The person will likely pursue advanced education, become a spiritual teacher, or travel extensively. They have excellent fortune with religious pursuits and mentorship roles.",
+      "reference": "Exalted Jupiter in the 9th house indicates exceptional fortune with higher learning, spirituality, and long-distance travels. The native will be naturally inclined toward philosophy, spiritual practices, and teaching. They will experience benefits from foreign travels and may become a respected guide or mentor.",
+      "faithfulness": 0.5,
+      "answer_relevancy": 0.8799323548469068,
+      "context_precision": NaN,
+      "context_recall": 1.0
+    },
+    {
+      "user_input": "How does Mars in the 8th house affect marriage?",
+      "retrieved_contexts": [
+        "8th house represents inheritance, joint finances, longevity, and secrets.",
+        "Mars in the 8th house can indicate sudden gains through inheritance or spouse's family.",
+        "Mars also aspects the 2nd house (family) and 3rd house (siblings) from the 8th position.",
+        "Well-aspected Mars in 8th brings financial benefits through marriage"
+      ],
+      "response": "Mars in the 8th house brings passion and intensity to intimate relationships. However, it can create some challenges with aggression or conflicts if not well-placed. The person will have deep transformational experiences through marriage and shared finances.",
+      "reference": "Mars in the 8th house brings intensity and passion to marriage and intimate partnerships. It indicates potential for financial gains through spouse or inheritance. However, it can also create power struggles or hidden tensions unless Mars is well-aspected by Venus, Moon, or other benefics.",
+      "faithfulness": NaN,
+      "answer_relevancy": 0.714524483418006,
+      "context_precision": NaN,
+      "context_recall": 0.3333333333333333
+    },
+    {
+      "user_input": "What yoga does Jupiter in 1st house with Moon in 3rd house create?",
+      "retrieved_contexts": [
+        "Gajakesari yoga forms when Jupiter is in Kendra or Trikona from Moon.",
+        "Jupiter in 1st and Moon in 3rd is a 3-house separation, not a Gajakesari yoga.",
+        "Jupiter in 1st house gives wisdom and fortune.",
+        "Moon in 3rd house grants excellent communication and courage abilities."
+      ],
+      "response": "Jupiter in the 1st house with Moon in the 3rd house creates a Gajakesari yoga pattern. The person will be intelligent, communicative, and have strong emotional intelligence. They will be fortunate with education and will excel in speaking or writing roles.",
+      "reference": "Jupiter in the 1st house with Moon in the 3rd house does not create Gajakesari yoga (which requires Moon and Jupiter within Kendra or Trikona, i.e., within 4 houses). However, this combination is highly favorable for intelligence, communication skills, and educational achievements.",
+      "faithfulness": 0.42857142857142855,
+      "answer_relevancy": 0.6821312572571849,
+      "context_precision": NaN,
+      "context_recall": 1.0
+    },
+    {
+      "user_input": "How does Venus in the 7th house influence business partnerships?",
+      "retrieved_contexts": [
+        "7th house represents partnerships, marriage, and public relations.",
+        "Venus in the 7th house grants charm and attractiveness in one-on-one relationships.",
+        "Venus brings harmony but may soften financial decision-making.",
+        "Well-aspected Venus in 7th brings successful marriages and business alliances."
+      ],
+      "response": "Venus in the 7th house makes the person attractive in partnerships and negotiations. They will attract harmonious business partnerships with people who value aesthetics and beauty. However, they may struggle with strict financial discipline.",
+      "reference": "Venus in the 7th house indicates harmonious and attractive business partnerships. The native will be gifted at diplomacy, negotiation, and public relations. They tend to attract partners who are supportive and aesthetically inclined. However, they may need to balance Venus' love of comfort with the financial stringency required for business success.",
+      "faithfulness": 0.6666666666666666,
+      "answer_relevancy": 0.6001358027557698,
+      "context_precision": NaN,
+      "context_recall": 1.0
+    },
+    {
+      "user_input": "What is the significance of Mercury in the 2nd house?",
+      "retrieved_contexts": [
+        "2nd house represents wealth, family, speech, and accumulated possessions.",
+        "Mercury in the 2nd house makes the person skilled at trading and banking.",
+        "Mercury brings multiple income streams and financial intelligence.",
+        "Well-placed Mercury in 2nd ensures wealth through intellectual pursuits."
+      ],
+      "response": "Mercury in the 2nd house indicates wealth through communication, trading, or business. The person will be skilled with finances and accounting. They will accumulate wealth through their intellect and communication skills. Multiple sources of income are likely.",
+      "reference": "Mercury in the 2nd house grants financial intelligence, eloquence in speech, and wealth accumulation through business, trading, or intellectual pursuits. The native will likely have multiple sources of income and be skilled at managing finances, accounting, and negotiations. Communication-based professions will be especially lucrative.",
+      "faithfulness": 0.5,
+      "answer_relevancy": 0.8488893088372365,
+      "context_precision": NaN,
+      "context_recall": 1.0
+    }
+  ],
+  "num_samples": 5
+}

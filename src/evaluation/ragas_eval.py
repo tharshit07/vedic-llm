@@ -72,6 +72,7 @@ class RagasEvaluator:
             context_precision,
             context_recall,
         )
+        from langchain_huggingface import HuggingFaceEmbeddings
 
         eval_dict = {
             "question":   [s.question     for s in samples],
@@ -82,16 +83,21 @@ class RagasEvaluator:
 
         dataset = Dataset.from_dict(eval_dict)
         evaluator_llm = self._get_evaluator_llm()
+        embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
 
         logger.info("Running RAGAS evaluation...")
         results = evaluate(
             dataset=dataset,
             metrics=[faithfulness, answer_relevancy, context_precision, context_recall],
             llm=evaluator_llm,
+            embeddings=embeddings,
             raise_exceptions=False,
         )
 
-        scores = results.to_pandas().mean().to_dict()
+        df = results.to_pandas()
+        # Select only numeric columns for mean calculation
+        numeric_cols = df.select_dtypes(include=['number']).columns
+        scores = df[numeric_cols].mean().to_dict()
         logger.success(f"RAGAS Results: {scores}")
         return {
             "scores": scores,

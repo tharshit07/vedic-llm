@@ -8,12 +8,16 @@ RRF is a parameter-free fusion method that consistently outperforms
 weighted sum approaches. Formula: score(d) = Σ 1/(k + rank_i(d))
 where k=60 is the RRF constant.
 
+Dynamic top_k: Analyzes query complexity to determine retrieval depth:
+  - Simple: "Moon in 4th" → top_k=4
+  - Complex: "Saturn Venus Rahu in D9 10th during Jupiter AD" → top_k=10
+
 Usage:
     retriever = FusionRetriever()
     results = retriever.retrieve(
         query="What does exalted Jupiter in 9th house mean?",
         chart_name="Harshit",
-        top_k=8,
+        top_k=None,  # Auto-detect complexity
     )
 """
 
@@ -24,6 +28,52 @@ from src.retrieval.scripture_ingest import ScriptureIngester
 
 
 RRF_K = 60  # RRF constant — higher = more lenient to low-ranked docs
+
+# Query complexity keywords
+COMPLEX_KEYWORDS = {
+    # Multi-chart references
+    'D9', 'D10', 'D20', 'divisional', 'navamsa', 'dashamsha',
+    # Multi-planet patterns
+    'conjunction', 'aspect', 'yoga', 'dasha', 'mahadasha', 'antardasha',
+    # Time periods
+    'transit', 'progression', 'return', 'period', 'phase',
+    # Relationships
+    'synastry', 'composite', 'compatibility', 'combined',
+    # Advanced concepts
+    'vimshottari', 'nakshatra', 'pada', 'dignities', 'exaltation',
+    'debilitation', 'retrograde', 'combustion'
+}
+
+SIMPLE_KEYWORDS = {
+    'house', 'planet', 'sign', 'moon', 'sun', 'mercury', 'venus',
+    'mars', 'jupiter', 'saturn', 'rahu', 'ketu', 'mean', 'true'
+}
+
+
+def detect_query_complexity(query: str) -> int:
+    """
+    Detect query complexity and return recommended top_k.
+    
+    Simple queries (single planet/house): top_k=4
+    Complex queries (multi-planet, divisional, dasha): top_k=10
+    """
+    query_lower = query.lower()
+    
+    # Count complex keywords
+    complex_count = sum(1 for kw in COMPLEX_KEYWORDS if kw in query_lower)
+    
+    if complex_count >= 2:
+        recommended_k = 10
+        complexity = "high"
+    elif complex_count == 1:
+        recommended_k = 7
+        complexity = "medium"
+    else:
+        recommended_k = 4
+        complexity = "simple"
+    
+    logger.debug(f"Query complexity: {complexity} (top_k={recommended_k})")
+    return recommended_k
 
 
 @dataclass
@@ -55,23 +105,30 @@ class FusionRetriever:
     self,
     query: str,
     chart_name: str = None,
-    top_k: int = 10,
+    top_k: int = None,
     score_threshold: float = None,
     topic_hint: str = None,
+    auto_complexity: bool = True,
     ) -> list[FusedResult]:
         """
-        Main fusion retrieval method.
+        Main fusion retrieval method with dynamic top_k.
 
         Args:
-            query:          Natural language question
-            chart_name:     If provided, filter chart results to this chart only
-            top_k:          Final number of results to return after fusion
-            chart_k:        How many chart chunks to retrieve before fusion
-            scripture_k:    How many scripture chunks to retrieve before fusion
-            score_threshold: Minimum similarity to include
-            topic_hint:     Optional topic filter for scripture retrieval
-                            (e.g. "yoga", "dasha", "marriage")
+            query:              Natural language question
+            chart_name:         If provided, filter chart results to this chart only
+            top_k:              Final number of results to return after fusion.
+                               If None and auto_complexity=True, auto-detect complexity.
+            score_threshold:    Minimum similarity to include
+            topic_hint:         Optional topic filter for scripture retrieval
+                               (e.g. "yoga", "dasha", "marriage")
+            auto_complexity:    Auto-detect query complexity for optimal top_k
         """
+
+        # Auto-detect top_k if not provided
+        if top_k is None and auto_complexity:
+            top_k = detect_query_complexity(query)
+        elif top_k is None:
+            top_k = 8  # Default fallback
 
         chart_k = max(3, top_k // 2)
         scripture_k = max(3, top_k - chart_k)
@@ -100,7 +157,7 @@ class FusionRetriever:
 
         logger.debug(
             f"Fusion: {len(chart_raw)} chart chunks + "
-            f"{len(scripture_raw)} scripture chunks"
+            f"{len(scripture_raw)} scripture chunks (top_k={top_k})"
         )
 
         # ── Convert to FusedResult ────────────────────────────────────────

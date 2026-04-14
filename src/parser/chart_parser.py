@@ -208,7 +208,7 @@ class VedicChartParser:
 
         for pname, pobj in planet_objects.items():
             if pobj is None:
-                print(f"Skipping {pname}: object is None")
+                logger.debug(f"Skipping {pname}: object is None")
                 continue
 
             sign = getattr(pobj, "sign", None)
@@ -216,7 +216,7 @@ class VedicChartParser:
             position = getattr(pobj, "position", None)
 
             if not sign or abs_deg is None or position is None:
-                print(f"Skipping {pname}: incomplete data")
+                logger.debug(f"Skipping {pname}: incomplete data")
                 continue
 
             sign_abbr = sign[:3]
